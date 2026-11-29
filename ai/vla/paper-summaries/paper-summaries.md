@@ -32,4 +32,8 @@ Authors provide a new real world continual manipulation benchmark consisting of 
 
 **Limitations:** Doesn’t address long horizon setting, memory issue with ER
 
-## [PHASER: Phase-Aware and Semantic Experience Replay for Vision-Language-Action Models](https://arxiv.org/pdf/2606.03598)
+## [Continually Evolving Skill Knowledge in Vision Language Action Model](https://arxiv.org/pdf/2511.18085)
+
+**Problem:** Standard CL methods rely on adding new parameters or using sizeable amounts of data for the replay buffer. This is unsustainable for large VLAs. This approach provides SOTA performance with 1% data replay, and does not require any architectural growth.
+
+**Approach:** Encodes vision and language inputs into latents using encoders. These latents are then clustered using a Dirichlet Prcoess Mixture Model or a Hierarchical Dirichlet Process, with an unbounded number of clusters. Altetrnate between updating the VAE and the posterior of the DPMM/HDP. The cluster assignments and distances are converted into a knowledge token alongside noise embeddings to route inputs across a diffusion MoE action head
